@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View and Edit City</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f4f4f9; }
+        .box { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+        .form-group { margin-top: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"] { width: 95%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-save { background: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+        .btn-save:hover { background: #0069d9; }
+        .back-link { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+        .error-box { color: #ff4d4d; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <!-- Thymeleaf Condition: If city found in database -->
+    <div th:if="${city != null}">
+        <h2>City: <span th:text="${city.name}">Name</span></h2>
+        <img th:src="${city.imageUrl}" th:alt="${city.name}">
+
+        <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+
+        <h3>Edit Details</h3>
+        <form th:action="@{/city/update}" method="post">
+            <!-- Hidden field to pass old name so service knows which entry to update -->
+            <input type="hidden" name="oldName" th:value="${city.name}">
+
+            <div class="form-group">
+                <label>New City Name:</label>
+                <input type="text" name="newName" th:value="${city.name}" required>
+            </div>
+            <div class="form-group">
+                <label>New Image URL:</label>
+                <input type="text" name="url" th:value="${city.imageUrl}" required>
+            </div>
+            <button type="submit" class="btn-save">Save Changes</button>
+        </form>
+    </div>
+
+    <!-- Thymeleaf Condition: If city NOT found (service returned null) -->
+    <div th:if="${city == null}" class="error-box">
+        <h2>Oops! City not found</h2>
+        <p>There is no city with this name in our database. Please check the spelling.</p>
+    </div>
+
+    <a th:href="@{/city/all}" class="back-link">← Back to City List</a>
+</div>
+</body>
+</html>
+
